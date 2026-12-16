@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feed the Monkey | Liya’s Weekend Academy</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#203657;font:16px/1.45 system-ui}main{max-width:760px;margin:auto;padding:12px}a{color:#81345b;font-weight:700}nav{margin:0 0 12px}details{margin:16px 4px}summary{cursor:pointer;font-weight:bold}button{touch-action:manipulation}</style></head><body><main><nav><a href="week-01.html#interactive-games">← Week 1 games</a></nav>
+<style>*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#203657;font:16px/1.45 system-ui}main{max-width:760px;margin:auto;padding:12px}a{color:#81345b;font-weight:700}nav{margin:0 0 12px}details{margin:16px 4px}summary{cursor:pointer;font-weight:bold}button{touch-action:manipulation} #milo-levels.patterns .food{font-size:clamp(22px,6.4vw,37px)}</style></head><body><main><nav><a href="week-04.html#interactive-games">← Week 4 games</a></nav>
 <div id="milo-levels">
 <style>
 #milo-levels{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:linear-gradient(#c7f1df,#fff8d9 80%);font:600 16px "Trebuchet MS",sans-serif;color:#203657;text-align:center;padding:18px 10px}
@@ -46,11 +46,11 @@
 <g fill="#d6905b" stroke="#85502f" stroke-width="2"><rect x="46" y="149" width="37" height="23" rx="11"/><rect x="137" y="149" width="37" height="23" rx="11"/></g>
 </svg>
 <div class="prompt" aria-live="polite"></div>
-<div class="foods"><button class="food">p</button><button class="food">a</button><button class="food" hidden></button><button class="food" hidden></button></div>
+<div class="foods"><button class="food"></button><button class="food"></button><button class="food" hidden></button><button class="food" hidden></button></div>
 <div class="controls"><button class="yes" disabled>Feed Milo</button><button class="retry" disabled>Try again</button><button class="again" hidden>Play again</button></div>
 <div class="controls"><button class="mode">Show one letter</button><button class="case">Use capitals</button></div>
 <div class="note" role="status"></div>
-<script>
+</div><details><summary>How to play with your student</summary><p>Say the name of one letter on the fruit. Ask your student to tap it and tell you its name. When sharing your screen, let them point or say which fruit to choose.</p><p>Select Feed Milo to award a star, or Try again for another turn. Every three stars adds a choice, up to four. Switch to one fruit at a time for naming practice.</p></details><script>
 (()=>{
 const root=document.getElementById('milo-levels'),q=s=>root.querySelector(s),fruit=[...root.querySelectorAll('.food')],pet=q('.pet'),prompt=q('.prompt'),note=q('.note'),again=q('.again');
 let audio,step=0,locked=false;
@@ -72,19 +72,39 @@ function crunch(){
  }catch{note.textContent='Audio is unavailable here.'}
  pet.classList.remove('chew');void pet.offsetWidth;pet.classList.add('chew')
 }
-const groups=['pa','it','ns','sit','pan','ati','spin','taps','anti'];
+const months = [["s", "a", "t", "p", "i", "n"], ["c", "k", "e", "h", "r", "m"], ["d", "o", "g", "u", "l", "f"], ["b", "j", "v", "w", "x", "y"], ["z", "qu", "-at", "-en", "-et", "sh", "ch"], ["th", "ng", "-ip", "-it", "-og", "-op", "-un", "-ug"]];
+const requested = Number(new URLSearchParams(location.search).get('month'));
+const month = Number.isInteger(requested) && requested>=1 && requested<=months.length ? requested : 1;
+const pool = months[month-1], week=month*4;
+const back=document.querySelector('nav a');
+back.href='week-'+String(week).padStart(2,'0')+'.html#interactive-games';
+back.textContent='← Month '+month+' · Week '+week+' games';
+document.title='Feed the Monkey | Month '+month+' | Liya’s Weekend Academy';
+const naming=month>4?'What do you see?':'What letter is this?';
+const oneLabel=month>4?'Show one card':'Show one letter';
+mode.textContent=oneLabel;
+if(month>4){
+ root.classList.add('patterns');
+ document.querySelector('details p').textContent='Say a sound or a word ending shown on the fruit. Ask your student to tap it and say it back. For a word ending, ask for a word that rhymes.';
+}
+function makeGroups(){
+ const sequence=shuffle(pool);
+ let offset=0;
+ return Array.from({length:9},(_,i)=>Array.from({length:2+Math.floor(i/3)},()=>sequence[offset++%pool.length]));
+}
+let groups=makeGroups();
 let practice=0,order='';
 function shuffle(s){
  const arr=[...s];
  for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
- return arr.join('')
+ return arr
 }
-let deck=shuffle('satpin');
+let deck=shuffle(pool);
 function score(){
  const stars=q('.stars');
  const count=single?practice:step;
- stars.textContent='★'.repeat(count)+'☆'.repeat((single?6:9)-count);
- q('.stage').textContent=single?'One letter at a time':step===9?'All three levels complete!':'Level '+(1+Math.floor(step/3))+' of 3 · '+groups[step].length+' letters';
+ stars.textContent='★'.repeat(count)+'☆'.repeat((single?pool.length:9)-count);
+ q('.stage').textContent=single?'One at a time':step===9?'All three levels complete!':'Level '+(1+Math.floor(step/3))+' of 3 · '+groups[step].length+' choices';
 }
 function clearChoice(){
  selected=null;yes.disabled=retry.disabled=true;
@@ -94,18 +114,18 @@ function clearChoice(){
 function show(keep=false){
  score();locked=false;note.textContent='';again.hidden=true;yes.hidden=retry.hidden=false;mode.disabled=caps.disabled=false;
  q('.foods').style.display='flex';
- if(!keep)order=single?deck[practice]:shuffle(groups[step]);
- const letters=upper?order.toUpperCase():order;
+ if(!keep)order=single?[deck[practice]]:shuffle(groups[step]);
+ const letters=upper?order.map(x=>x.toUpperCase()):order;
  fruit.forEach((b,i)=>{b.hidden=i>=letters.length;b.textContent=letters[i]||'';b.style.visibility='visible'});
  clearChoice();
  if(single)fruit[0].onclick();
 }
-mode.onclick=()=>{single=!single;if(step===9)step=0;if(practice===6){practice=0;deck=shuffle("satpin")}mode.textContent=single?'Back to levels':'Show one letter';show()};
+mode.onclick=()=>{single=!single;if(step===9)step=0;if(practice===pool.length){practice=0;deck=shuffle(pool)}mode.textContent=single?'Back to levels':oneLabel;show()};
 caps.onclick=()=>{upper=!upper;caps.textContent=upper?'Use lowercase':'Use capitals';show(true)};
 fruit.forEach(b=>b.onclick=()=>{
  if(locked)return;
  clearChoice();selected=b;b.setAttribute('aria-pressed','true');yes.disabled=retry.disabled=false;
- prompt.textContent='What letter is this?'
+ prompt.textContent=naming
 });
 retry.onclick=()=>{if(!single)clearChoice();prompt.textContent=single?'Take another look.':'Listen and try again.'};
 yes.onclick=()=>{
@@ -114,11 +134,10 @@ yes.onclick=()=>{
  locked=true;mode.disabled=caps.disabled=yes.disabled=retry.disabled=true;prompt.textContent='Yum! Thank you!';
  const a=b.getBoundingClientRect(),m=pet.getBoundingClientRect();
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&b.animate)b.animate([{transform:'none'},{transform:'translate('+(m.left+m.width/2-a.left-a.width/2)+'px,'+(m.top+m.height*.68-a.top-a.height/2)+'px) scale(.14)'}],{duration:360,easing:'ease-in'});
- setTimeout(()=>{b.style.visibility='hidden';crunch();if(single)practice++;else step++;q(".stars").textContent="★".repeat(single?practice:step)+"☆".repeat(single?6-practice:9-step)},360);
- setTimeout(()=>{if(single?practice<6:step<9)show();else{score();mode.disabled=false;prompt.textContent=single?'Six letters! Well done!':'Nine stars! Milo is full!';q('.foods').style.display='none';yes.hidden=retry.hidden=true;again.hidden=false;again.focus()}},1500)
+ setTimeout(()=>{b.style.visibility='hidden';crunch();if(single)practice++;else step++;q(".stars").textContent="★".repeat(single?practice:step)+"☆".repeat(single?pool.length-practice:9-step)},360);
+ setTimeout(()=>{if(single?practice<pool.length:step<9)show();else{score();mode.disabled=false;prompt.textContent=single?'Well done!':'Nine stars! Milo is full!';q('.foods').style.display='none';yes.hidden=retry.hidden=true;again.hidden=false;again.focus()}},1500)
 };
-again.onclick=()=>{if(single){practice=0;deck=shuffle("satpin")}else step=0;show()};show()
+again.onclick=()=>{if(single){practice=0;deck=shuffle(pool)}else {step=0;groups=makeGroups()}show()};show()
 })();
 </script>
-</div>
-<details><summary>How to play with your student</summary><p>Say the name of one letter on the fruit. Ask your student to tap it and tell you its name. When sharing your screen, let them point or say which fruit to choose.</p><p>Select Feed Milo to award a star, or Try again for another turn. Every three stars adds a choice, up to four. Choose Show one letter for naming practice.</p></details></main></body></html>
+</main></body></html>
