@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#213557;font:17px/1.45 "Trebuchet MS",system-ui,sans-serif}main{max-width:750px;margin:auto;padding:14px}nav,.bar,.choices,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#87345b;font-weight:bold}nav{font-size:15px}h1,h2,p{margin:0}h1{font:700 clamp(26px,5vw,36px) Georgia;margin:20px 0 13px}button{font:inherit;font-weight:bold;color:inherit;border:0;cursor:pointer;min-height:46px;border-radius:16px;padding:10px 16px;background:white;box-shadow:0 3px #23375a26;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #9a3981;outline-offset:3px}button:enabled:hover{transform:translateY(-2px)}button:disabled{cursor:default}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.tabs button{padding:10px 4px;font-size:clamp(13px,3.7vw,17px);background:#ffe0eb}.tabs [aria-pressed=true],.primary{background:#213557;color:white}
-.game{text-align:center;border-radius:24px;background:linear-gradient(#e1efff,#f5ecff);border:1px solid #d9d9e9;padding:clamp(12px,3vw,25px)}.bar{font-size:14px}.stars{font-size:22px;letter-spacing:2px;color:#9c5904}h2{font:700 clamp(24px,5vw,32px) Georgia;margin:6px 0}.rule{font-size:16px}.scene{font-size:clamp(66px,14vw,94px);line-height:1.35;margin:8px auto}.story{font-size:clamp(19px,4vw,25px)}.prompt{font-size:clamp(22px,5vw,30px);font-weight:bold;margin:5px 0 16px}.choices{justify-content:center;gap:15px}.choices button{min-width:34%;font-size:clamp(20px,5vw,27px);border:2px solid transparent}.choices button.good{background:#d4f6df;border-color:#258060}.choices button.miss{background:#ffead1;border-color:#bc6d1a}.feedback{margin:15px auto 10px;min-height:26px;font-weight:bold}.controls{justify-content:center;margin:15px 0;font-size:15px}.guide{background:#fff;border-radius:16px;padding:15px 18px;border:1px solid #ecdde1}summary{font-weight:bold;cursor:pointer}.guide p{margin-top:8px}input{height:19px;width:19px;vertical-align:middle;accent-color:#213557}[hidden]{display:none!important}.finish{margin:20px 0;font-size:20px}#result{margin:16px 0}
+.game{text-align:center;border-radius:24px;background:linear-gradient(#e1efff,#f5ecff);border:1px solid #d9d9e9;padding:clamp(12px,3vw,25px)}.bar{font-size:14px}.stars{font-size:clamp(16px,4vw,22px);letter-spacing:1px;color:#9c5904}h2{font:700 clamp(24px,5vw,32px) Georgia;margin:6px 0}.rule{font-size:16px}.scene{font-size:clamp(66px,14vw,94px);line-height:1.35;margin:8px auto}.story{font-size:clamp(19px,4vw,25px)}.prompt{font-size:clamp(22px,5vw,30px);font-weight:bold;margin:5px 0 16px}.choices{justify-content:center;gap:15px}.choices button{min-width:34%;font-size:clamp(20px,5vw,27px);border:2px solid transparent}.choices button.good{background:#d4f6df;border-color:#258060}.choices button.miss{background:#ffead1;border-color:#bc6d1a}.feedback{margin:15px auto 10px;min-height:26px;font-weight:bold}.controls{justify-content:center;margin:15px 0;font-size:15px}.guide{background:#fff;border-radius:16px;padding:15px 18px;border:1px solid #ecdde1}summary{font-weight:bold;cursor:pointer}.guide p{margin-top:8px}input{height:19px;width:19px;vertical-align:middle;accent-color:#213557}[hidden]{display:none!important}.finish{margin:20px 0;font-size:20px}#result{margin:16px 0}
 @media(max-width:610px){.tabs{grid-template-columns:1fr 1fr}}.scene{white-space:pre-line;font-size:clamp(48px,12vw,80px)}.scene.stack{font-size:50px;line-height:1.1}.choices button{min-width:32%;padding:10px 12px}.choices.pics button{font-size:42px}</style></head>
 <body><main>
 <nav><a href="grammar.html#month-1">← Grammar</a><a id="lesson" href="week-01.html">Noun lesson</a></nav>
@@ -21,7 +21,7 @@
 <button id="show">Show two choices</button>
 <div class="choices" id="choices"><button></button><button></button></div>
 <p id="feedback" class="feedback" role="status"></p></div>
-<div class="finish" id="finish" hidden><div aria-hidden="true" class="scene">🏆</div><strong>Five stars! Well done!</strong><p id="result"></p></div>
+<div class="finish" id="finish" hidden><div aria-hidden="true" class="scene">🏆</div><strong>Ten stars! Well done!</strong><p id="result"></p></div>
 <button class="primary" id="next" hidden>Next</button>
 </section>
 <div class="controls"><label><input type="checkbox" id="oral"> Hide choices first</label><button id="sound">Sound on</button><button id="restart">Play again</button></div>
@@ -127,6 +127,101 @@ add('story','Picnic story','Help two friends finish their picnic story.',[
 ['🐜','An ant bites Ben.','“___” says Ben.','Ouch!','Yum!','Ouch shows how Ben feels.'],
 ['🌧️','The rain starts. Give a reason.','They pack up ___ it is raining.','because','or','Because explains why they pack up.'],
 ['🌈','A rainbow appears.','“___ Look at that!” says Mia.','Wow!','Yum!','Wow shows her surprise.']]);
+const extend=(key,items)=>games.find(g=>g.key===key).rows.push(...items);
+extend('nouns',[
+ ['🐸','A frog jumps.','Which word names the animal?','frog','jumps','Frog names the animal that jumps.'],
+ ['🎨','Arun paints.','Which word names the person?','Arun','paints','Arun is the name of the painter.'],
+ ['🌳','We play in the park.','Which word names a place?','park','play','Park names the place where we play.'],
+ ['🔔','The bell rings.','Which word names a thing?','bell','rings','Bell names the thing we hear.'],
+ ['🚲','My bike is blue.','Which word is the noun?','bike','blue','Bike names a thing. Blue describes it.']]);
+extend('picture',[
+ ['🔍','What keeps your feet dry in the rain?','Find the boots.','👢','🧤','Boots are things you wear on your feet.'],
+ ['🔍','Who grows crops?','Find the farmer.','🧑‍🌾','🧑‍🚀','Farmer names a person.'],
+ ['🔍','Where can you play in the sand by the sea?','Find the beach.','🏖️','🏥','Beach names a place.'],
+ ['🔍','Which animal has a long trunk?','Find the elephant.','🐘','🦁','Elephant names an animal.'],
+ ['🔍','What can you use to eat soup?','Find the spoon.','🥄','✂️','Spoon names a thing.']]);
+extend('sort',[
+ ['🧑‍🚒','firefighter','Which basket?','Person','Place','A firefighter is someone who puts out fires.'],
+ ['🦋','butterfly','Which basket?','Animal','Thing','A butterfly is an insect, a kind of animal.'],
+ ['🎸','guitar','Which basket?','Thing','Person','A guitar is a thing you can play.'],
+ ['🏞️','park','Which basket?','Place','Animal','A park is a place to play.'],
+ ['👩‍✈️','pilot','Which basket?','Person','Thing','A pilot is a person who flies a plane.']]);
+extend('riddle',[
+ ['❓','I shine in the sky during the day.','What am I?','sun','lamp','The sun lights up the sky. ☀️'],
+ ['❓','I have stripes and roar.','What am I?','tiger','zebra','A tiger has stripes and can roar. 🐅'],
+ ['❓','I check your teeth.','Who am I?','dentist','baker','A dentist looks after teeth. 🦷'],
+ ['❓','You can see lots of wild animals here.','Where am I?','zoo','kitchen','A zoo is a place to see animals. 🦒'],
+ ['❓','I have pages and tell a story.','What am I?','book','ball','A book can tell a story. 📖']]);
+extend('he-she',[
+ ['👦🏾 🪁','Noah is a boy.','___ flies a kite.','He','She','“He” stands for Noah.'],
+ ['👧🏽 🍎','Sara is a girl.','___ eats an apple.','She','He','“She” stands for Sara.'],
+ ['👦🏻 🐕','Max is a boy.','___ walks the dog.','He','She','“He” stands for Max.'],
+ ['👦🏽 📚','Dev is a boy.','___ carries books.','He','She','“He” stands for Dev.'],
+ ['👧🏻 🌱','Eva is a girl.','___ waters a plant.','She','He','“She” stands for Eva.']]);
+extend('point',['She draws a star.','He kicks a ball.','She feeds the cat.','He opens the door.','She claps.'].map(line=>{
+ const she=line.startsWith('She');
+ return ['👧🏻 👦🏾','Ana is a girl. Jay is a boy.',line,she?'👧🏻 Ana':'👦🏾 Jay',she?'👦🏾 Jay':'👧🏻 Ana',she?'“She” stands for Ana.':'“He” stands for Jay.']
+}));
+extend('swap',[
+ ['👦🏽','Ravi is a boy. Ravi plays chess.','___ plays chess.','He','She','“He” replaces Ravi.'],
+ ['👧🏻','Zoe is a girl. Zoe makes a cake.','___ makes a cake.','She','He','“She” replaces Zoe.'],
+ ['👦🏿','Dan is a boy. Dan smiles.','___ smiles.','He','She','“He” replaces Dan.'],
+ ['👧🏽','Tara is a girl. Tara likes mangoes.','___ likes mangoes.','She','He','“She” replaces Tara.'],
+ ['👦🏻','Tom is a boy. Tom rides a bike.','___ rides a bike.','He','She','“He” replaces Tom.']]);
+extend('it-they',[
+ ['⏰','Look at the clock.','___ tells the time.','It','They','“It” stands for the clock.'],
+ ['🧦 🧦','Look at the socks.','___ keep my feet warm.','They','It','“They” stands for the socks.'],
+ ['🚌','Look at the bus.','___ stops here.','It','They','“It” stands for the bus.'],
+ ['✏️ ✏️','Look at the pencils.','___ are sharp.','They','It','“They” stands for both pencils.'],
+ ['🍌','Look at the banana.','___ is yellow.','It','They','“It” stands for the banana.']]);
+extend('action',[
+ ['🦘','Move like a kangaroo.','What can you do?','hop','write','Hop twice or make your fingers hop.'],
+ ['🥤','You are thirsty.','What do you do with water?','drink','read','Pretend to drink from a cup.'],
+ ['🖍️','You have a crayon.','How can you make a picture?','draw','sing','Draw a circle in the air.'],
+ ['🪥','Time to clean your teeth.','What do you do?','brush','kick','Show how you brush your teeth.'],
+ ['👂','You hear a little bell.','What do you do with your ears?','listen','taste','Cup your hand around your ear and listen.']]);
+extend('describe',[
+ ['🍋','Taste a lemon.','It tastes ___.','sour','salty','Sour describes the taste.'],
+ ['🦒','Look at the neck of a giraffe.','Its neck is ___.','long','short','Long describes the neck.'],
+ ['☁️','Imagine touching cotton wool.','It feels ___.','soft','sharp','Soft describes how it feels.'],
+ ['🍯','Taste some honey.','It tastes ___.','sweet','bitter','Sweet describes the honey.'],
+ ['🌵','A cactus has spines.','It looks ___.','prickly','fluffy','Prickly describes the cactus.']]);
+extend('how',[
+ ['🫧','Keep the bubbles from popping.','Touch them ___.','gently','roughly','Gently tells us how to touch them.'],
+ ['📦','The box holds glass.','Carry it ___.','carefully','carelessly','Carefully tells us how to carry it.'],
+ ['🦁','The lion lets out a mighty roar.','It roars ___.','loudly','softly','Loudly describes how the lion roars.'],
+ ['🖍️','Mia stays inside every line.','She colours ___.','neatly','messily','Neatly describes how Mia colours.'],
+ ['🐭','The mouse makes no sound.','It creeps ___.','silently','noisily','Silently means without a sound.']]);
+extend('detective',[
+ ['🐶','The puppy barks loudly.','Which word is the verb?','barks','loudly','Barks is the action.'],
+ ['🚒','The red truck stops.','Which word describes the truck?','red','stops','Red is an adjective.'],
+ ['🎶','Ben sings softly.','How does Ben sing?','softly','sings','Softly is an adverb.'],
+ ['🐟','A tiny fish swims.','Which word is the adjective?','tiny','swims','Tiny describes the fish.'],
+ ['🐝','The bee buzzes noisily.','Which word is the adverb?','noisily','buzzes','Noisily tells us how the bee buzzes.']]);
+extend('where',[
+ ['🧸 🚌','Find Teddy.','Teddy is ___ the bus.','beside','below','Teddy is next to the bus.'],
+ ['🌙|🧸','Find Teddy.','Teddy is ___ the moon.','below','above','The moon is higher than Teddy.'],
+ ['🧸|🌷','Find Teddy.','Teddy is ___ the flower.','above','beside','The flower is below Teddy.'],
+ ['🍎 🧸 🍐','Find Teddy.','Teddy is ___ the fruits.','between','above','The apple and pear are on either side.'],
+ ['🧸 🚗','Find Teddy.','Teddy is ___ the car.','beside','above','Teddy and the car are side by side.']]);
+extend('join',[
+ ['🥛 🧃','Choose just one drink.','Milk ___ juice?','or','and','Or lets you pick one.'],
+ ['😴','Give a reason.','I yawn ___ I am tired.','because','or','Because tells us why you yawn.'],
+ ['🌞 🥶','Show a contrast.','It is sunny ___ cold.','but','because','But joins two ideas that contrast.'],
+ ['🎵 💃','We do both actions.','We sing ___ dance.','and','or','And joins two actions.'],
+ ['🚲 🚶','Pick one way to go.','Shall we ride ___ walk?','or','and','Or gives two choices.']]);
+extend('feel',[
+ ['🤫','The baby is asleep.','Ask everyone to be quiet.','Shh!','Yippee!','Shh asks for quiet.'],
+ ['🎢','You are having fun on a ride.','What might you shout?','Whee!','Yuck!','Whee shows excitement.'],
+ ['👋','You meet a friend.','How do you greet them?','Hello!','Ouch!','Hello is a greeting.'],
+ ['🤢','You smell rotten food.','What might you say?','Yuck!','Yum!','Yuck shows disgust.'],
+ ['😅','You find your lost toy at last.','Show relief.','Phew!','Ouch!','Phew shows relief.']]);
+extend('story',[
+ ['🚌','Mia and Ben must get home. They choose one way.','Shall we walk ___ take the bus?','or','and','Or gives them a choice.'],
+ ['🎒','Mia puts her book inside her bag.','The book is ___ the bag.','in','under','In tells us where the book is.'],
+ ['🚌','They reach the bus stop just in time.','“___ We made it!”','Phew!','Yuck!','Phew shows relief.'],
+ ['🪟','Ben can look out of the bus window.','He sits ___ the window.','beside','inside','Beside means next to.'],
+ ['🏠','Both friends reach home.','Mia ___ Ben wave goodbye.','and','or','And joins their names.']]);
 const weeks=[['nouns','picture','sort','riddle'],['he-she','point','swap','it-they'],['action','describe','how','detective'],['where','join','feel','story']];
 const get=id=>document.getElementById(id),tabs=[...document.querySelectorAll('.tabs button')],buttons=[...get('choices').children];
 let game,rows,index,first,miss,done,ctx,sound=true;
@@ -137,12 +232,12 @@ function ding(){
  o.frequency.value=freq;g.gain.setValueAtTime(.075,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);
  o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.3)})}catch{}
 }
-function score(n){get('stars').textContent='★'.repeat(n)+'☆'.repeat(5-n)}
+function score(n){get('stars').textContent='★'.repeat(n)+'☆'.repeat(rows.length-n)}
 function reveal(show){get('choices').hidden=!show;get('show').hidden=show}
 function draw(){
  const [picture,line,question,answer,other,why]=rows[index];
  done=miss=false;score(index);
- get('count').textContent='Turn '+(index+1)+' of 5';
+ get('count').textContent='Turn '+(index+1)+' of '+rows.length;
  get('round').hidden=false;get('finish').hidden=get('next').hidden=true;
  get('scene').textContent=picture.replace('|',String.fromCharCode(10));get('scene').classList.toggle('stack',picture.includes('|'));get('choices').classList.toggle('pics',game.key==='picture');get('story').textContent=line;get('prompt').textContent=question;
  get('feedback').textContent='';reveal(!get('oral').checked);
@@ -159,7 +254,7 @@ function draw(){
  buttons.forEach(x=>{x.disabled=true;x.className=''});b.className='good';
  get('prompt').textContent=question.replace('___',answer);
  get('feedback').textContent=why;ding();score(index+1);
- get('next').hidden=false;get('next').textContent=index===4?'See stars':'Next';
+ get('next').hidden=false;get('next').textContent=index===rows.length-1?'See stars':'Next';
  }})
 }
 function start(){
@@ -174,9 +269,9 @@ function start(){
  get('title').textContent=game.title;get('rule').textContent=game.rule;draw()
 }
 get('next').onclick=()=>{
- if(++index<5){draw();return}
+ if(++index<rows.length){draw();return}
  get('round').hidden=get('next').hidden=true;get('finish').hidden=false;
- get('count').textContent='Complete';get('result').textContent='Correct on the first tap: '+first+' out of 5.'
+ get('count').textContent='Complete';get('result').textContent='Correct on the first tap: '+first+' out of '+rows.length+'.'
 };
 get('oral').onchange=()=>{if(!done&&!miss)reveal(!get('oral').checked)};
 get('show').onclick=()=>reveal(true);
