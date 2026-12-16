@@ -1,6 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feed the Monkey | Liya’s Weekend Academy</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#203657;font:16px/1.45 system-ui}main{max-width:760px;margin:auto;padding:12px}a{color:#81345b;font-weight:700}nav{margin:0 0 12px}details{margin:16px 4px}summary{cursor:pointer;font-weight:bold}button{touch-action:manipulation} #milo-levels.patterns .food{font-size:clamp(22px,6.4vw,37px)}</style></head><body><main><nav><a href="week-04.html#interactive-games">← Week 4 games</a></nav>
-<div id="milo-levels">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phonics games | Liya’s Weekend Academy</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#203657;font:16px/1.45 system-ui}main{max-width:760px;margin:auto;padding:12px}a{color:#81345b;font-weight:700}nav{margin:0 0 12px}details{margin:16px 4px}summary{cursor:pointer;font-weight:bold}button{touch-action:manipulation} #milo-levels.patterns .food{font-size:clamp(22px,6.4vw,37px)}</style><style>
+#liya-four .tiles b{font-size:clamp(29px,9cqw,66px);max-width:24%}
+#liya-four .read{font-size:clamp(30px,9cqw,54px)!important}
+#liya-four .pics button{font-size:clamp(38px,12cqw,74px)}
+#liya-four .big{line-height:1;margin:14px 0}
+#liya-four .guide{background:#fff0d6}
+</style></head><body><main><nav><a href="week-04.html#interactive-games">← Week 4 games</a></nav>
+<div id="liya-four">
+<style>
+#liya-four{font:600 16px/1.4 'Trebuchet MS',sans-serif;color:#203657;text-align:center;container-type:inline-size}
+#liya-four *{box-sizing:border-box}
+#liya-four [hidden]{display:none!important}
+#liya-four .switch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
+#liya-four .switch button,#liya-four .play button{cursor:pointer;font:inherit;font-size:15px;border:0;color:#213455;background:#fff;border-radius:16px;min-height:45px;padding:10px 15px;box-shadow:0 3px #23396526}
+#liya-four .switch button{background:#f0eff9;padding:9px 3px;font-size:14px}
+#liya-four .switch button[aria-pressed=true],#liya-four .play .go{background:#23395f;color:#fff}
+#liya-four .switch span{display:block;font-size:26px}
+#liya-four .play{padding:20px 10px;border-radius:24px;background:linear-gradient(#e3eaff,#fff1fc);overflow:hidden}
+#liya-four .play h2{font:bold 29px Georgia;margin:0 0 6px;color:#203657}
+#liya-four .play button:disabled{opacity:.55;cursor:default}
+#liya-four .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:15px 0 5px}
+#liya-four .big{font-size:83px;line-height:1.4}
+#liya-four .pics{display:flex;gap:16px;justify-content:center;margin:16px 0}
+#liya-four .pics button{width:38%;max-width:160px;aspect-ratio:1.14;font-size:clamp(45px,12cqw,79px);line-height:1;background:#fff}
+#liya-four .pics .win{box-shadow:0 0 0 5px #239575}
+#liya-four .guide{background:#fff7ea;border-radius:14px;padding:12px;margin-top:10px;font-size:14px;text-align:left;font-weight:400}
+#liya-four .track{position:relative;margin:30px auto 10px;width:90%;max-width:460px}
+#liya-four .tiles{display:flex;justify-content:space-around;align-items:center}
+#liya-four .tiles b{font:bold clamp(46px,11cqw,72px) Georgia;background:white;color:#1d375a;border-radius:19px;width:26%;padding:2px 0 12px}
+#liya-four .tiles b.lit{background:#ffe173;box-shadow:0 4px #dfa92a}
+#liya-four .road{margin-top:17px;height:64px;background:#4c607e;position:relative;border-radius:14px}
+#liya-four .road:before{content:"";position:absolute;left:0;right:0;top:52%;border-top:3px dashed #fff9}
+#liya-four .car{position:absolute;font-size:clamp(33px,9cqw,54px);transform:translate(-50%,-50%) scaleX(-1);top:43%;left:5%;transition:left .28s linear}
+#liya-four .word{font:bold 42px Georgia;min-height:60px;display:grid;place-items:center}
+#liya-four .play .gift{font-size:96px;background:transparent;box-shadow:none;line-height:1.35}
+#liya-four .gift.open{animation:unwrapL .4s ease-out}
+@keyframes unwrapL{from{transform:scale(.5) rotate(-12deg)}}
+@container(max-width:480px){#liya-four .switch{grid-template-columns:1fr 1fr}#liya-four .switch span{display:inline;font-size:18px}}
+@media(prefers-reduced-motion:reduce){#liya-four .car{transition:none}#liya-four .gift.open{animation:none}}
+</style>
+<div class="switch"><button aria-pressed="true"><span>🐒</span> Feed the Monkey</button><button aria-pressed="false"><span>🤖</span> Robot Talk</button><button aria-pressed="false"><span>🚗</span> Blending Car</button><button aria-pressed="false"><span>🎁</span> Mystery Gift</button></div>
+<section class="scene"><div id="milo-levels">
 <style>
 #milo-levels{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:linear-gradient(#c7f1df,#fff8d9 80%);font:600 16px "Trebuchet MS",sans-serif;color:#203657;text-align:center;padding:18px 10px}
 #milo-levels h2{font:bold 29px Georgia;margin:0 0 6px;color:#203657}
@@ -79,7 +119,7 @@ const pool = months[month-1], week=month*4;
 const back=document.querySelector('nav a');
 back.href='week-'+String(week).padStart(2,'0')+'.html#interactive-games';
 back.textContent='← Month '+month+' · Week '+week+' games';
-document.title='Feed the Monkey | Month '+month+' | Liya’s Weekend Academy';
+document.title='Phonics games | Month '+month+' | Liya’s Weekend Academy';
 const naming=month>4?'What do you see?':'What letter is this?';
 const oneLabel=month>4?'Show one card':'Show one letter';
 mode.textContent=oneLabel;
@@ -139,5 +179,109 @@ yes.onclick=()=>{
 };
 again.onclick=()=>{if(single){practice=0;deck=shuffle(pool)}else {step=0;groups=makeGroups()}show()};show()
 })();
+</script></section><section class="scene play" hidden>
+<h2>Robot Talk</h2>
+<div class="big"><svg width="146" height="110" viewBox="0 0 146 110" role="img" aria-label="Robot dog">
+<g stroke="#24375c" stroke-width="4" stroke-linejoin="round"><path d="M73 27V10"/><circle cx="73" cy="9" r="6" fill="#ffab54"/>
+<path fill="#5a85b6" d="M33 30Q4 25 4 75Q7 91 25 79L39 42ZM113 30Q142 25 142 75Q139 91 121 79L107 42Z"/>
+<rect x="23" y="22" width="100" height="75" rx="27" fill="#fff"/><rect x="33" y="33" width="80" height="40" rx="18" fill="#23385b"/>
+<path d="M65 88Q73 116 81 88" fill="#ff87a4"/><path d="M54 83Q65 95 73 83Q81 95 92 83" fill="none" stroke-linecap="round"/></g>
+<g fill="#78ffe0"><circle cx="54" cy="52" r="7"/><circle cx="92" cy="52" r="7"/></g><path d="M65 76Q73 72 81 76L73 84Z" fill="#263554"/></svg></div>
+<div class="robotMsg" aria-live="polite">Listen to the sounds. Which picture?</div>
+<div class="pics"><button></button><button></button></div>
+<div class="actions"><button class="hint">Teacher cue</button><button class="go nextR" disabled>Next pair</button></div>
+</section>
+<section class="scene play" style="background:linear-gradient(#ceeeff,#e2f6d9)" hidden>
+<h2>Blending Car</h2>
+<div class="carMsg" aria-live="polite">Say each sound as the car passes.</div>
+<div class="track"><div class="tiles"></div><div class="road"><span class="car">🚗</span></div></div>
+<div class="word" aria-live="polite"></div>
+<div class="actions"><button class="step">One sound</button><button class="go drive">Drive slowly</button><button class="nextC">Next word</button></div>
+</section>
+<section class="scene play" style="background:linear-gradient(#ffe2eb,#fff1cb)" hidden>
+<h2>Mystery Gift Box</h2>
+<div class="giftMsg" aria-live="polite">Read the word, then open the gift!</div>
+<div class="word read" style="white-space:pre;font-size:58px;margin:10px 0"></div>
+<button class="gift" aria-label="Open gift">🎁</button>
+<div class="actions"><button class="help">Space out sounds</button><button class="go nextG" disabled>Next gift</button></div>
+</section>
+<div class="guide"></div>
+<script>
+(()=>{
+const root=document.getElementById('liya-four'),q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
+const tips=['Say a letter name, sound or ending shown on the fruit. Ask him to tap it and name it. Choose Feed Milo to award a star or Try again to repeat. Three stars unlock the next level.','Give the robot dog a voice. Check Teacher cue privately, hide it, then say each sound aloud. Let him choose a picture and say the whole word.','Use One sound to model each tile. Keep paired letters together. Then drive and join the sounds in one breath. Let him say the word as the car finishes.','Give him time to read before tapping the box. If he gets stuck, space out the sounds, blend together, then try the whole word again.'];
+let timer,sound;
+function chime(){
+ try{sound??=new (window.AudioContext||window.webkitAudioContext)();sound.resume();
+ [523,659,784].forEach((f,i)=>{const o=sound.createOscillator(),g=sound.createGain(),t=sound.currentTime+i*.105;o.frequency.value=f;o.connect(g).connect(sound.destination);g.gain.setValueAtTime(.085,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.31)})}catch{}
+}
+function tab(i){
+ clearTimeout(timer);resetCar();hideCue();
+ all('.scene').forEach((s,k)=>s.hidden=k!==i);all('.switch button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));q('.guide').textContent=tips[i]
+}
+const month=Number(new URLSearchParams(location.search).get('month'))||1;
+const lessons=[
+ ['at in it sat sit pin pan tap nap sip tip ant','pan🍳 pin🧷 tap🚰 nap😴 ant🐜'],
+ ['cat kit hen hat rat map cap pen mat ten net rip','cat🐈 kit🧰 hen🐔 hat🎩 rat🐀 map🗺️ cap🧢 pen🖊️'],
+ ['dog log sun fan lid dig mud fog leg cut pot mug','dog🐕 log🪵 sun☀️ cut✂️ leg🦵 pot🍲 mug☕ fog🌫️'],
+ ['bat jet van web fox yam box jam wet six yes bus','bat🦇 jet✈️ van🚐 web🕸️ fox🦊 yam🍠 box📦 bus🚌'],
+ ['zip quiz cat hen net ship chin shop chat hat pen pet chips','zip🤐 quiz❓ cat🐈 hen🐔 net🥅 ship🚢 hat🎩 pen🖊️ chips🍟'],
+ ['bath ring lip sit log hop sun bug thin sing tip fit dog top run rug','bath🛁 ring💍 lip👄 sit🧘 log🪵 hop🐇 sun☀️ bug🐛 dog🐕']
+];
+const [bank,art]=lessons[month-1]||lessons[0];
+const pictures=Object.fromEntries(art.split(' ').map(x=>x.match(/^([a-z]+)(.+)$/).slice(1)));
+const gifts=Object.keys(pictures);
+const chunks=word=>word.match(/sh|ch|th|ng|qu|./g);
+const games=['monkey','robot','car','gift'];
+const pairs=gifts.map((word,i)=>[word,gifts[(i+1)%gifts.length]]);
+let r=0,peek=false,solved=false;
+const msg=q('.robotMsg'),hint=q('.hint');
+function hideCue(){
+ peek=false;hint.textContent='Teacher cue';
+ if(!solved)msg.textContent='Listen to the sounds. Which picture?';
+ all('.pics button').forEach(b=>b.disabled=solved)
+}
+hint.onclick=()=>{
+ if(peek){hideCue();return}
+ peek=true;hint.textContent='Hide cue';msg.textContent='Say '+chunks(pairs[r][0]).map(c=>({x:'k · s',qu:'k · w',c:'k'}[c]||c)).join(' · ');
+ all('.pics button').forEach(b=>b.disabled=true)
+};
+function pair(){
+ solved=false;hint.disabled=false;hideCue();q('.nextR').disabled=true;
+ const list=[...pairs[r]];if(Math.random()<.5)list.reverse();
+ all('.pics button').forEach((b,i)=>{
+ b.textContent=pictures[list[i]];b.setAttribute('aria-label',list[i]);b.classList.remove('win');
+ b.onclick=()=>{if(list[i]!==pairs[r][0]){msg.textContent='Listen once more. Try again!';return}
+ solved=true;chime();b.classList.add('win');msg.textContent='You got it! Say the whole word.';hint.disabled=true;q('.nextR').disabled=false;all('.pics button').forEach(x=>x.disabled=true)}
+ })
+}
+q('.nextR').onclick=()=>{r=(r+1)%pairs.length;pair()};
+const words=bank.split(' ');
+let w=0,pos=-1;
+function resetCar(){
+ clearTimeout(timer);pos=-1;q('.tiles').innerHTML=chunks(words[w]).map(x=>'<b>'+x+'</b>').join('');
+ q('.car').style.left='5%';q('.word').textContent='';q('.step').disabled=false;q('.drive').textContent='Drive slowly';q('.carMsg').textContent='Say each sound as the car passes.'
+}
+function move(){
+ const letters=all('.tiles b');pos++;
+ if(pos===letters.length){
+ q('.car').style.left='96%';q('.word').textContent=words[w];q('.carMsg').textContent='Now say it all together!';q('.step').disabled=true;q('.drive').textContent='Drive again';return false
+ }
+ letters[pos].classList.add('lit');q('.car').style.left=(pos+.5)*100/letters.length+'%';return true
+}
+q('.step').onclick=move;
+q('.drive').onclick=()=>{resetCar();q('.step').disabled=true;function run(){if(move())timer=setTimeout(run,780)}run()};
+q('.nextC').onclick=()=>{w=(w+1)%words.length;resetCar()};
+let k=0,spaced=false;const box=q('.gift');
+function gift(){
+ spaced=false;q('.read').textContent=gifts[k];q('.help').textContent='Space out sounds';q('.help').disabled=false;box.classList.remove('open');box.textContent='🎁';box.disabled=false;box.setAttribute('aria-label','Open gift');q('.nextG').disabled=true;q('.giftMsg').textContent='Read the word, then open the gift!'
+}
+q('.help').onclick=()=>{spaced=!spaced;q('.read').textContent=chunks(gifts[k]).join(spaced?'   ':'');q('.help').textContent=spaced?'Join sounds':'Space out sounds'};
+box.onclick=()=>{box.classList.add('open');box.textContent=pictures[gifts[k]];box.setAttribute('aria-label',gifts[k]);box.disabled=true;box.style.opacity='1';q('.read').textContent=gifts[k];q('.help').disabled=true;q('.nextG').disabled=false;q('.giftMsg').textContent='Did you read it? Say it once more!';chime()};
+q('.nextG').onclick=()=>{k=(k+1)%gifts.length;gift()};
+all('.switch button').forEach((b,i)=>b.onclick=()=>{if(location.hash==="#"+games[i])tab(i);else location.hash=games[i]});function openTab(){tab(Math.max(0,games.indexOf(location.hash.slice(1))))}
+window.addEventListener('hashchange',openTab);pair();gift();openTab()
+})();
 </script>
+</div>
 </main></body></html>
