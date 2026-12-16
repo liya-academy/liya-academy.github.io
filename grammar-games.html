@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar playground | Liya’s Weekend Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#213557;font:17px/1.45 "Trebuchet MS",system-ui,sans-serif}main{max-width:750px;margin:auto;padding:14px}nav,.bar,.choices,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#87345b;font-weight:bold}nav{font-size:15px}h1,h2,p{margin:0}h1{font:700 clamp(26px,5vw,36px) Georgia;margin:20px 0 13px}button{font:inherit;font-weight:bold;color:inherit;border:0;cursor:pointer;min-height:46px;border-radius:16px;padding:10px 16px;background:white;box-shadow:0 3px #23375a26;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #9a3981;outline-offset:3px}button:enabled:hover{transform:translateY(-2px)}button:disabled{cursor:default}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}.tabs button{padding:10px 4px;font-size:clamp(13px,3.7vw,17px);background:#ffe0eb}.tabs [aria-pressed=true],.primary{background:#213557;color:white}
+.game{text-align:center;border-radius:24px;background:linear-gradient(#e1efff,#f5ecff);border:1px solid #d9d9e9;padding:clamp(12px,3vw,25px)}.bar{font-size:14px}.stars{font-size:22px;letter-spacing:2px;color:#9c5904}h2{font:700 clamp(24px,5vw,32px) Georgia;margin:6px 0}.rule{font-size:16px}.scene{font-size:clamp(66px,14vw,94px);line-height:1.35;margin:8px auto}.story{font-size:clamp(19px,4vw,25px)}.prompt{font-size:clamp(22px,5vw,30px);font-weight:bold;margin:5px 0 16px}.choices{justify-content:center;gap:15px}.choices button{min-width:34%;font-size:clamp(20px,5vw,27px);border:2px solid transparent}.choices button.good{background:#d4f6df;border-color:#258060}.choices button.miss{background:#ffead1;border-color:#bc6d1a}.feedback{margin:15px auto 10px;min-height:26px;font-weight:bold}.controls{justify-content:center;margin:15px 0;font-size:15px}.guide{background:#fff;border-radius:16px;padding:15px 18px;border:1px solid #ecdde1}summary{font-weight:bold;cursor:pointer}.guide p{margin-top:8px}input{height:19px;width:19px;vertical-align:middle;accent-color:#213557}[hidden]{display:none!important}.finish{margin:20px 0;font-size:20px}#result{margin:16px 0}
+</style></head>
+<body><main>
+<nav><a href="grammar.html#month-1">← Grammar</a><a id="lesson" href="week-01.html">Noun lesson</a></nav>
+<h1>Grammar playground</h1>
+<div class="tabs"><button>Find a noun</button><button>He or she?</button><button>It or they?</button></div>
+<section class="game">
+<div class="bar"><strong id="count"></strong><span class="stars" id="stars"></span></div>
+<h2 id="title"></h2><p class="rule" id="rule"></p>
+<div id="round">
+<div id="scene" class="scene" aria-hidden="true"></div>
+<p class="story" id="story"></p><p class="prompt" id="prompt"></p>
+<button id="show">Show two choices</button>
+<div class="choices" id="choices"><button></button><button></button></div>
+<p id="feedback" class="feedback" role="status"></p></div>
+<div class="finish" id="finish" hidden><div aria-hidden="true" class="scene">🏆</div><strong>Five stars! Well done!</strong><p id="result"></p></div>
+<button class="primary" id="next" hidden>Next</button>
+</section>
+<div class="controls"><label><input type="checkbox" id="oral"> Hide choices first</label><button id="sound">Sound on</button><button id="restart">Play again</button></div>
+<details class="guide"><summary>Teaching tips</summary>
+<p>Read the sentence aloud. Let your student point, tap or say the answer. On a shared screen, you can tap for them.</p>
+<p>For nouns, ask “Who or what can you name?” Then ask for another naming word in the room.</p>
+<p>For pronouns, repeat the name first. “Mia is a girl. Mia can jump.” Then say “She can jump.” Ask “Who does she mean?”</p>
+<p>Try hiding the choices and wait for a spoken answer. Show the buttons and tap the answer your student gave. The final count records first taps only.</p></details>
+<script>
+const games=[
+{key:'nouns',title:'Name it!',rule:'A noun names a person, place, animal or thing.',rows:[
+['🐶','A dog runs.','Which word names the animal?','dog','runs','Dog names the animal. Runs tells us what it does.'],
+['👧🏽','Mia sings.','Which word names the person?','Mia','sings','Mia is her name. Sings tells us what she does.'],
+['🏫','We walk to school.','Which word names the place?','school','walk','School names the place we go to.'],
+['⚽','A ball rolls.','Which word names the thing?','ball','rolls','Ball names the thing that rolls.'],
+['🐦','The bird flies.','Which word is a noun?','bird','flies','Bird names the animal. Flies tells us what it does.']]},
+{key:'he-she',title:'Who is it?',rule:'A pronoun can take the place of a name.',rows:[
+['👦🏽 ⚽','Sam is a boy.','___ kicks the ball.','He','She','“He” stands for Sam.'],
+['👧🏽 📖','Mia is a girl.','___ reads a book.','She','He','“She” stands for Mia.'],
+['👧🏻 🚲','Lily is a girl.','___ rides a bike.','She','He','“She” stands for Lily.'],
+['👦🏻 🎨','Ben is a boy.','___ likes to paint.','He','She','“He” stands for Ben.'],
+['👧🏾 🥁','Zoya is a girl.','___ plays the drum.','She','He','“She” stands for Zoya.']]},
+{key:'it-they',title:'One or more?',rule:'Use it for one thing and they for more than one.',rows:[
+['🎈','Look at the balloon.','___ is red.','It','They','“It” stands for one balloon.'],
+['🍎 🍎','Look at the apples.','___ are red.','They','It','“They” stands for both apples.'],
+['🚗 🚙','Look at the cars.','___ have wheels.','They','It','“They” stands for both cars.'],
+['🪁','Look at the kite.','___ flies high.','It','They','“It” stands for one kite.'],
+['🌻 🌻','Look at the flowers.','___ are yellow.','They','It','“They” stands for both flowers.']]}
+];
+const get=id=>document.getElementById(id),tabs=[...document.querySelectorAll('.tabs button')],buttons=[...get('choices').children];
+let game,rows,index,first,miss,done,ctx,sound=true;
+function ding(){
+ if(!sound)return;
+ try{ctx??=new AudioContext();ctx.resume();
+ [523,659,784].forEach((freq,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.1;
+ o.frequency.value=freq;g.gain.setValueAtTime(.075,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);
+ o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.3)})}catch{}
+}
+function score(n){get('stars').textContent='★'.repeat(n)+'☆'.repeat(5-n)}
+function reveal(show){get('choices').hidden=!show;get('show').hidden=show}
+function draw(){
+ const [picture,line,question,answer,other,why]=rows[index];
+ done=miss=false;score(index);
+ get('count').textContent='Turn '+(index+1)+' of 5';
+ get('round').hidden=false;get('finish').hidden=get('next').hidden=true;
+ get('scene').textContent=picture;get('story').textContent=line;get('prompt').textContent=question;
+ get('feedback').textContent='';reveal(!get('oral').checked);
+ const pair=Math.random()<.5?[answer,other]:[other,answer];
+ buttons.forEach((b,i)=>{
+ b.className='';b.disabled=false;b.textContent=pair[i];
+ b.onclick=()=>{
+ if(done)return;
+ if(pair[i]!==answer){
+ miss=true;b.className='miss';
+ get('feedback').textContent=['Try again. Which word gives something a name?','Read the first sentence again. Who is it about?','Count the things. Is there one or more than one?'][games.indexOf(game)];return
+ }
+ done=true;if(!miss)first++;
+ buttons.forEach(x=>{x.disabled=true;x.className=''});b.className='good';
+ get('prompt').textContent=question.replace('___',answer);
+ get('feedback').textContent=why;ding();score(index+1);
+ get('next').hidden=false;get('next').textContent=index===4?'See stars':'Next';
+ }})
+}
+function start(){
+ const n=Math.max(0,games.findIndex(g=>g.key===location.hash.slice(1)));
+ game=games[n];rows=[...game.rows];index=first=0;
+ for(let i=rows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+ get('lesson').href=n?'week-02.html':'week-01.html';get('lesson').textContent=n?'Pronoun lesson':'Noun lesson';
+ get('title').textContent=game.title;get('rule').textContent=game.rule;draw()
+}
+tabs.forEach((b,i)=>b.onclick=()=>{location.hash=games[i].key});
+get('next').onclick=()=>{
+ if(++index<5){draw();return}
+ get('round').hidden=get('next').hidden=true;get('finish').hidden=false;
+ get('count').textContent='Complete';get('result').textContent='Correct on the first tap: '+first+' out of 5.'
+};
+get('oral').onchange=()=>{if(!done&&!miss)reveal(!get('oral').checked)};
+get('show').onclick=()=>reveal(true);
+get('sound').onclick=()=>{sound=!sound;get('sound').textContent=sound?'Sound on':'Sound off';ding()};
+get('restart').onclick=start;window.addEventListener('hashchange',start);start()
+</script></main></body></html>
