@@ -5,13 +5,13 @@
 <title>Grammar playground | Liya’s Weekend Academy</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#213557;font:17px/1.45 "Trebuchet MS",system-ui,sans-serif}main{max-width:750px;margin:auto;padding:14px}nav,.bar,.choices,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#87345b;font-weight:bold}nav{font-size:15px}h1,h2,p{margin:0}h1{font:700 clamp(26px,5vw,36px) Georgia;margin:20px 0 13px}button{font:inherit;font-weight:bold;color:inherit;border:0;cursor:pointer;min-height:46px;border-radius:16px;padding:10px 16px;background:white;box-shadow:0 3px #23375a26;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #9a3981;outline-offset:3px}button:enabled:hover{transform:translateY(-2px)}button:disabled{cursor:default}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}.tabs button{padding:10px 4px;font-size:clamp(13px,3.7vw,17px);background:#ffe0eb}.tabs [aria-pressed=true],.primary{background:#213557;color:white}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.tabs button{padding:10px 4px;font-size:clamp(13px,3.7vw,17px);background:#ffe0eb}.tabs [aria-pressed=true],.primary{background:#213557;color:white}
 .game{text-align:center;border-radius:24px;background:linear-gradient(#e1efff,#f5ecff);border:1px solid #d9d9e9;padding:clamp(12px,3vw,25px)}.bar{font-size:14px}.stars{font-size:22px;letter-spacing:2px;color:#9c5904}h2{font:700 clamp(24px,5vw,32px) Georgia;margin:6px 0}.rule{font-size:16px}.scene{font-size:clamp(66px,14vw,94px);line-height:1.35;margin:8px auto}.story{font-size:clamp(19px,4vw,25px)}.prompt{font-size:clamp(22px,5vw,30px);font-weight:bold;margin:5px 0 16px}.choices{justify-content:center;gap:15px}.choices button{min-width:34%;font-size:clamp(20px,5vw,27px);border:2px solid transparent}.choices button.good{background:#d4f6df;border-color:#258060}.choices button.miss{background:#ffead1;border-color:#bc6d1a}.feedback{margin:15px auto 10px;min-height:26px;font-weight:bold}.controls{justify-content:center;margin:15px 0;font-size:15px}.guide{background:#fff;border-radius:16px;padding:15px 18px;border:1px solid #ecdde1}summary{font-weight:bold;cursor:pointer}.guide p{margin-top:8px}input{height:19px;width:19px;vertical-align:middle;accent-color:#213557}[hidden]{display:none!important}.finish{margin:20px 0;font-size:20px}#result{margin:16px 0}
-</style></head>
+@media(max-width:610px){.tabs{grid-template-columns:1fr 1fr}}.scene{white-space:pre-line;font-size:clamp(48px,12vw,80px)}.scene.stack{font-size:50px;line-height:1.1}.choices button{min-width:32%;padding:10px 12px}.choices.pics button{font-size:42px}</style></head>
 <body><main>
 <nav><a href="grammar.html#month-1">← Grammar</a><a id="lesson" href="week-01.html">Noun lesson</a></nav>
 <h1>Grammar playground</h1>
-<div class="tabs"><button>Find a noun</button><button>He or she?</button><button>It or they?</button></div>
+<div class="tabs"><button></button><button></button><button></button><button></button></div>
 <section class="game">
 <div class="bar"><strong id="count"></strong><span class="stars" id="stars"></span></div>
 <h2 id="title"></h2><p class="rule" id="rule"></p>
@@ -27,8 +27,7 @@
 <div class="controls"><label><input type="checkbox" id="oral"> Hide choices first</label><button id="sound">Sound on</button><button id="restart">Play again</button></div>
 <details class="guide"><summary>Teaching tips</summary>
 <p>Read the sentence aloud. Let your student point, tap or say the answer. On a shared screen, you can tap for them.</p>
-<p>For nouns, ask “Who or what can you name?” Then ask for another naming word in the room.</p>
-<p>For pronouns, repeat the name first. “Mia is a girl. Mia can jump.” Then say “She can jump.” Ask “Who does she mean?”</p>
+<p>Ask your student to explain the choice or act it out. Then ask for a new example using something in the room.</p>
 <p>Try hiding the choices and wait for a spoken answer. Show the buttons and tap the answer your student gave. The final count records first taps only.</p></details>
 <script>
 const games=[
@@ -51,6 +50,84 @@ const games=[
 ['🪁','Look at the kite.','___ flies high.','It','They','“It” stands for one kite.'],
 ['🌻 🌻','Look at the flowers.','___ are yellow.','They','It','“They” stands for both flowers.']]}
 ];
+const add=(key,title,rule,rows)=>games.push({key,title,rule,rows});
+add('picture','Picture hunt','Listen to the clue. Tap the picture of the naming word.',[
+['🔍','What can hold your lunch?','Find the bag.','🎒','🧢','A bag is a thing.'],
+['🔍','Who helps sick people?','Find the doctor.','🧑‍⚕️','🧑‍🍳','Doctor names a person.'],
+['🔍','Where do we go to learn?','Find the school.','🏫','🏖️','School names a place.'],
+['🔍','Which animal says moo?','Find the cow.','🐄','🐈','Cow names an animal.'],
+['🔍','What tells us the time?','Find the clock.','🕒','🥁','Clock names a thing.']]);
+add('sort','Noun baskets','Choose the basket where the naming word belongs.',[
+['👩‍🍳','chef','Where does it go?','Person','Place','A chef is someone who cooks.'],
+['🏖️','beach','Where does it go?','Place','Thing','A beach is a place you visit.'],
+['🐘','elephant','Where does it go?','Animal','Person','An elephant is an animal.'],
+['✏️','pencil','Where does it go?','Thing','Place','A pencil is a thing you write with.'],
+['🏥','hospital','Where does it go?','Place','Person','A hospital is a place.']]);
+add('riddle','Guess my name','Listen to the clues and find the noun.',[
+['❓','I have wheels. You ride me to school.','What am I?','bus','book','A bus takes you to school. 🚌'],
+['❓','I have long ears. I hop.','What am I?','rabbit','fish','A rabbit hops. 🐇'],
+['❓','I teach a class.','Who am I?','teacher','pilot','A teacher helps you learn. 🧑‍🏫'],
+['❓','You borrow books here.','Where am I?','library','farm','A library is a place for books. 📚'],
+['❓','I open to keep the rain off you.','What am I?','umbrella','shoe','An umbrella keeps you dry. ☂️']]);
+add('point','Tap the child','Listen for he or she. Tap the child the word stands for.',
+['He runs.','She sings.','She jumps.','He reads.','He waves.'].map(line=>{
+ const he=line.startsWith('He');
+ return ['👦🏽 👧🏽','Ben is a boy. Mia is a girl.',line,he?'👦🏽 Ben':'👧🏽 Mia',he?'👧🏽 Mia':'👦🏽 Ben',he?'“He” stands for Ben.':'“She” stands for Mia.']
+}));
+add('swap','Swap the name','Replace the repeated name with one word.',[
+['👧🏽','Liya is a girl. Liya can sing.','___ can sing.','She','He','Say it together. She can sing.'],
+['👦🏻','Leo is a boy. Leo can hop.','___ can hop.','He','She','Say it together. He can hop.'],
+['👧🏿','Ava is a girl. Ava likes cats.','___ likes cats.','She','He','She likes cats. Who likes cats?'],
+['👦🏽','Ali is a boy. Ali can swim.','___ can swim.','He','She','He can swim. Who can swim?'],
+['👧🏻','Ana is a girl. Ana can run.','___ can run.','She','He','She can run. Now say it with Ana.']]);
+add('action','Act it out','A verb can show an action. Tap the action, then act it out.',[
+['👏','Hands together!','What can you do?','clap','sleep','Clap three times.'],
+['👋','Say goodbye.','What can you do?','wave','eat','Wave with both hands.'],
+['😴','Close your eyes.','What does the face show?','sleep','run','Pretend to sleep.'],
+['🏊','In the pool','What is the swimmer doing?','swimming','reading','Move your arms like a swimmer.'],
+['📖','Open a book.','What can you do with the words?','read','jump','Pretend to read a story.']]);
+add('describe','Describe it','An adjective tells us more about a noun.',[
+['🍓','Look at the strawberry.','It is ___.','red','blue','Red describes its colour.'],
+['🐘','Compare an elephant with an ant.','The elephant is ___.','big','tiny','Big describes its size.'],
+['🧊','Touch an ice cube.','It feels ___.','cold','hot','Cold describes how the ice feels.'],
+['⚽','Look at the ball.','It is ___.','round','square','Round describes its shape.'],
+['🪶','Lift a feather.','It feels ___.','light','heavy','Light describes its weight.']]);
+add('how','How does it move?','An adverb can tell us how someone does something.',[
+['🐌','A snail takes a long time.','It moves ___.','slowly','quickly','Slowly tells us how it moves.'],
+['🤫','A baby is sleeping.','We whisper ___.','quietly','loudly','Quietly tells us how we whisper.'],
+['🐆','A cheetah races ahead.','It runs ___.','quickly','slowly','Show me how to run quickly.'],
+['😄','Leo smiles with joy.','He smiles ___.','happily','sadly','Happily tells us how he smiles.'],
+['🥁','Everyone can hear the drum far away.','Mia plays ___.','loudly','quietly','Loudly tells us how she plays.']]);
+add('detective','Word detective','Find the action or the word that describes it.',[
+['🐇','A white rabbit hops.','Which word is the verb?','hops','white','Hops is the action.'],
+['🐈','A soft cat sleeps.','Which word describes the cat?','soft','sleeps','Soft is an adjective.'],
+['🐢','The turtle walks slowly.','How does it walk?','slowly','walks','Slowly is an adverb.'],
+['🐦','A small bird sings.','Which word is the adjective?','small','sings','Small describes the bird.'],
+['💃','Mia dances happily.','Which word is the adverb?','happily','dances','Happily describes how Mia dances.']]);
+add('where','Where is Teddy?','A preposition can tell us where something is.',
+['above','below','beside','below','above'].map((place,i)=>{
+ const item=['🍎','🎁','⚽','📚','🎒'][i],name=['apple','gift','ball','books','bag'][i];
+ return [place==='above'?'🧸|'+item:place==='below'?item+'|🧸':'🧸 '+item,'Find Teddy.','Teddy is ___ the '+name+'.',place,place==='above'?'below':'above','Teddy is '+place+' the '+name+'.']
+}));
+add('join','Join the words','A conjunction joins words or ideas.',[
+['🍎 🍌','I take both fruits.','I take an apple ___ a banana.','and','or','And joins both fruits.'],
+['🍦 🍰','Choose just one.','Ice cream ___ cake?','or','and','Or gives you a choice.'],
+['🌧️ ☂️','Give a reason.','I take an umbrella ___ it is raining.','because','or','Because tells us why.'],
+['🐭 💪','Show a surprising difference.','The mouse is small ___ strong.','but','or','But shows a contrast.'],
+['✏️ 📖','I need both things.','I need a pencil ___ a book.','and','or','And joins two things.']]);
+add('feel','Say it with feeling','An interjection is a short burst of feeling. Say it aloud!',[
+['🩹','I hurt my knee!','What would you say?','Ouch!','Yum!','Ouch shows pain.'],
+['🏆','Our team won!','What would you cheer?','Hooray!','Oops!','Hooray shows joy.'],
+['🥛','I spilled my milk by mistake.','What might you say?','Oops!','Hooray!','Oops marks a little mistake.'],
+['🍰','This cake tastes lovely.','What would you say?','Yum!','Ouch!','Yum shows you like the taste.'],
+['🌈','A beautiful rainbow surprises you.','What might you say?','Wow!','Ouch!','Wow shows surprise.']]);
+add('story','Picnic story','Help two friends finish their picnic story.',[
+['🌳','Mia and Ben sit in the shade.','They sit ___ a tree.','under','inside','Under tells us where they sit.'],
+['🥪 🍎','They share both snacks.','They eat sandwiches ___ apples.','and','or','And joins the snacks.'],
+['🐜','An ant bites Ben.','“___” says Ben.','Ouch!','Yum!','Ouch shows how Ben feels.'],
+['🌧️','The rain starts. Give a reason.','They pack up ___ it is raining.','because','or','Because explains why they pack up.'],
+['🌈','A rainbow appears.','“___ Look at that!” says Mia.','Wow!','Yum!','Wow shows her surprise.']]);
+const weeks=[['nouns','picture','sort','riddle'],['he-she','point','swap','it-they'],['action','describe','how','detective'],['where','join','feel','story']];
 const get=id=>document.getElementById(id),tabs=[...document.querySelectorAll('.tabs button')],buttons=[...get('choices').children];
 let game,rows,index,first,miss,done,ctx,sound=true;
 function ding(){
@@ -67,7 +144,7 @@ function draw(){
  done=miss=false;score(index);
  get('count').textContent='Turn '+(index+1)+' of 5';
  get('round').hidden=false;get('finish').hidden=get('next').hidden=true;
- get('scene').textContent=picture;get('story').textContent=line;get('prompt').textContent=question;
+ get('scene').textContent=picture.replace('|',String.fromCharCode(10));get('scene').classList.toggle('stack',picture.includes('|'));get('choices').classList.toggle('pics',game.key==='picture');get('story').textContent=line;get('prompt').textContent=question;
  get('feedback').textContent='';reveal(!get('oral').checked);
  const pair=Math.random()<.5?[answer,other]:[other,answer];
  buttons.forEach((b,i)=>{
@@ -76,7 +153,7 @@ function draw(){
  if(done)return;
  if(pair[i]!==answer){
  miss=true;b.className='miss';
- get('feedback').textContent=['Try again. Which word gives something a name?','Read the first sentence again. Who is it about?','Count the things. Is there one or more than one?'][games.indexOf(game)];return
+ get('feedback').textContent='Try again. '+game.rule;return
  }
  done=true;if(!miss)first++;
  buttons.forEach(x=>{x.disabled=true;x.className=''});b.className='good';
@@ -88,12 +165,14 @@ function draw(){
 function start(){
  const n=Math.max(0,games.findIndex(g=>g.key===location.hash.slice(1)));
  game=games[n];rows=[...game.rows];index=first=0;
- for(let i=rows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}
- tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
- get('lesson').href=n?'week-02.html':'week-01.html';get('lesson').textContent=n?'Pronoun lesson':'Noun lesson';
+ for(let i=game.key==="story"?0:rows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}
+ const week=weeks.findIndex(list=>list.includes(game.key));
+ tabs.forEach((b,i)=>{const key=weeks[week][i];b.textContent=games.find(g=>g.key===key).title;b.setAttribute('aria-pressed',String(key===game.key));b.onclick=()=>{location.hash=key}});
+ get('lesson').href='week-0'+(week+1)+'.html#games';get('lesson').textContent='Week '+(week+1)+' games';
+ document.querySelector('h1').textContent='Week '+(week+1)+' · Grammar games';
+ 
  get('title').textContent=game.title;get('rule').textContent=game.rule;draw()
 }
-tabs.forEach((b,i)=>b.onclick=()=>{location.hash=games[i].key});
 get('next').onclick=()=>{
  if(++index<5){draw();return}
  get('round').hidden=get('next').hidden=true;get('finish').hidden=false;
